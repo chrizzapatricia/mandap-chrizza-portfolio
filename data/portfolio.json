@@ -75,7 +75,7 @@
       "title": "CSU-TBI Track: Document and Activity Monitoring System",
       "description": "A web-based system for the CSU Technology Business Incubator that tracks activities, documents, certificates, and approvals in one place. It includes a RAG-based AI assistant that answers questions from the incubator's own files and shows the sources it used. Built as a group capstone project; the source code is kept private while the system is still in development.",
       "image": "images/project3.jpg",
-      "imageAlt": "CSU-TBI Track AI Assistant page listing an activity's approved files with open and download buttons",
+      "imageAlt": "CSU-TBI Track sign-in page with the tagline Track activities, Monitor documents, All in one place",
       "technologies": ["Python", "Django", "HTMX", "Alpine.js", "Tailwind CSS", "PostgreSQL", "pgvector", "Google Gemini API"],
       "link": "https://github.com/chrizzapatricia"
     }
