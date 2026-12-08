@@ -59,7 +59,7 @@
       "title": "Student Management System",
       "description": "A CSC 104 Object-Oriented Programming final project for adding students, assigning grades, and generating student list, grade summary, and class performance reports. Records are saved to a JSON file and the code applies classes, inheritance, encapsulation, and polymorphism.",
       "image": "images/project1.jpg",
-      "imageAlt": "Student Management System showing a student records table and a class performance report",
+      "imageAlt": "Student Management System main screen with the Add New Student and Assign Grade forms",
       "technologies": ["HTML", "CSS", "JavaScript", "Node.js", "JSON"],
       "link": "https://github.com/chrizzapatricia/Student-Management-System"
     },
