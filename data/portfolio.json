@@ -1,0 +1,86 @@
+{
+  "personalInfo": {
+    "fullName": "Chrizza Patricia E. Mandap",
+    "shortName": "Chrizza Mandap",
+    "title": "Aspiring Web Developer",
+    "tagline": "Practical tech for real student needs.",
+    "profileImage": "images/profile.jpg",
+    "profileAlt": "Portrait of Chrizza Patricia E. Mandap wearing a black blazer and white blouse",
+    "cta": {
+      "text": "View My Projects",
+      "link": "#projects"
+    },
+    "email": "patriciamandap@gmail.com",
+    "about": {
+      "introduction": "I am Chrizza Patricia E. Mandap, a Bachelor of Science in Information Technology student at Caraga State University. I enjoy building web-based systems that solve everyday problems, especially those that make school processes easier and faster.",
+      "background": "My projects so far include a QR code-based parking management system and a document and activity monitoring system for a technology business incubator. These taught me how to work with a team, plan a system, and turn real needs into working software.",
+      "interests": [
+        "Building web-based systems",
+        "Making school processes easier and faster",
+        "Turning real needs into working software"
+      ],
+      "goals": "I want to keep improving my programming skills and build useful systems that help students, schools, and communities."
+    }
+  },
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/chrizzapatricia"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/chrizzapatricia.mandap"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "category": "Tools",
+      "items": ["VS Code", "Figma", "Git and GitHub"]
+    },
+    {
+      "category": "Soft Skills",
+      "items": ["Teamwork", "System Planning", "Problem Solving"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University – Main Campus",
+      "program": "Bachelor of Science in Information Technology",
+      "years": "2023 – Present (4th Year)",
+      "description": "Currently in my fourth year, studying web development, object-oriented programming, and systems analysis, and applying them in team projects that solve real campus problems."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Student Management System",
+      "description": "A CSC 104 Object-Oriented Programming final project for adding students, assigning grades, and generating student list, grade summary, and class performance reports. Records are saved to a JSON file and the code applies classes, inheritance, encapsulation, and polymorphism.",
+      "image": "images/project1.jpg",
+      "imageAlt": "Student Management System showing a student records table and a class performance report",
+      "technologies": ["HTML", "CSS", "JavaScript", "Node.js", "JSON"],
+      "link": "https://github.com/chrizzapatricia/Student-Management-System"
+    },
+    {
+      "title": "QR Code-Based Parking Management System",
+      "description": "A parking management dashboard for Caraga State University that shows available and occupied slots per zone, registered vehicles, and parking logs. Vehicle entry and exit are logged by scanning or entering a vehicle QR code, and records can be exported to CSV.",
+      "image": "images/project2.jpg",
+      "imageAlt": "CSU Park dashboard showing available, occupied, and total parking slots and zone overview",
+      "technologies": ["HTML", "CSS", "JavaScript", "JSON Server"],
+      "link": "https://github.com/chrizzapatricia/QR-Code-Based-Parking-Management-System"
+    },
+    {
+      "title": "CSU-TBI Track: Document and Activity Monitoring System",
+      "description": "A web-based system for the CSU Technology Business Incubator that tracks activities, documents, certificates, and approvals in one place. It includes a RAG-based AI assistant that answers questions from the incubator's own files and shows the sources it used. Built as a group capstone project; the source code is kept private while the system is still in development.",
+      "image": "images/project3.jpg",
+      "imageAlt": "CSU-TBI Track AI Assistant page listing an activity's approved files with open and download buttons",
+      "technologies": ["Python", "Django", "HTMX", "Alpine.js", "Tailwind CSS", "PostgreSQL", "pgvector", "Google Gemini API"],
+      "link": "https://github.com/chrizzapatricia"
+    }
+  ],
+  "footer": {
+    "copyrightName": "Chrizza Patricia E. Mandap"
+  }
+}
