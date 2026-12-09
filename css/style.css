@@ -338,7 +338,7 @@ main {
   gap: 0.85rem;
 }
 
-/* Photo inside a Figma-style selection frame */
+/* Profile photo in a clean frame (nothing on top of the photo) */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -346,80 +346,28 @@ main {
 
 .hero-frame {
   position: relative;
-  padding: 14px;
-  border: 1.5px solid var(--accent-2);
+  isolation: isolate;
   animation: float 6s ease-in-out infinite;
+}
+
+/* Navy shape behind the photo, offset to the bottom-right */
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, 18px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  z-index: -1;
 }
 
 .hero-img {
   width: 320px;
   height: 320px;
-  border-radius: 12px;
+  border-radius: 28px;
+  border: 6px solid var(--surface);
   object-fit: cover;
-}
-
-.handle {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  background: var(--surface);
-  border: 1.5px solid var(--accent-2);
-}
-
-.handle-tl { top: -6px; left: -6px; }
-.handle-tr { top: -6px; right: -6px; }
-.handle-bl { bottom: -6px; left: -6px; }
-.handle-br { bottom: -6px; right: -6px; }
-
-.frame-label {
-  position: absolute;
-  top: -1.9rem;
-  left: -1.5px;
-  padding: 0.1rem 0.6rem;
-  border-radius: 4px 4px 0 0;
-  background: var(--accent-2);
-  color: var(--accent-text);
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Floating "cursor" labels like in Figma */
-.cursor-chip {
-  position: absolute;
-  padding: 0.35rem 0.85rem;
-  border-radius: 0 999px 999px 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
   box-shadow: var(--shadow-hover);
-  animation: float 5s ease-in-out infinite;
-}
-
-.cursor-chip::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: -10px;
-  width: 16px;
-  height: 18px;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 62%, 45% 62%, 25% 100%);
-}
-
-.chip-1 {
-  left: -2.5rem;
-  top: 22%;
-  background: var(--accent-2);
-  color: var(--accent-text);
-  animation-delay: -2s;
-}
-
-.chip-2 {
-  right: -2.5rem;
-  bottom: -1.25rem;
-  background: var(--accent);
-  color: var(--accent-text);
 }
 
 /* ===== Buttons ===== */
@@ -962,14 +910,6 @@ body.dark .contact-content {
   .hero-img {
     width: 210px;
     height: 210px;
-  }
-
-  .chip-1 {
-    left: -1.25rem;
-  }
-
-  .chip-2 {
-    right: -1.25rem;
   }
 
   .hero-actions {
