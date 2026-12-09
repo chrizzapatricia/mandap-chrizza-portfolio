@@ -2,8 +2,8 @@
   "personalInfo": {
     "fullName": "Chrizza Patricia E. Mandap",
     "shortName": "Chrizza Mandap",
-    "title": "Aspiring Web Developer",
-    "tagline": "Practical tech for real student needs.",
+    "title": "Web Developer",
+    "tagline": "From Figma designs to working web pages",
     "profileImage": "images/profile.jpg",
     "profileAlt": "Portrait of Chrizza Patricia E. Mandap wearing a black blazer and white blouse",
     "cta": {
@@ -12,14 +12,14 @@
     },
     "email": "patriciamandap@gmail.com",
     "about": {
-      "introduction": "I am Chrizza Patricia E. Mandap, a Bachelor of Science in Information Technology student at Caraga State University. I enjoy building web-based systems that solve everyday problems, especially those that make school processes easier and faster.",
-      "background": "My projects so far include a QR code-based parking management system and a document and activity monitoring system for a technology business incubator. These taught me how to work with a team, plan a system, and turn real needs into working software.",
+      "introduction": "I am Chrizza Patricia E. Mandap, a fourth-year Bachelor of Science in Information Technology student at Caraga State University. I focus on front-end web development and UI design, building web-based systems that make everyday school processes easier and faster.",
+      "background": "In my team projects, I usually handle the front-end, UI design in Figma, and documentation. For our capstone project, CSU-TBI Track, a document and activity monitoring system for the CSU Technology Business Incubator in NAVIGATU, I designed and built the user interface. I have also built a QR code-based parking management system and a student management system. These projects taught me how to work with a team, plan a system, and turn real needs into working software.",
       "interests": [
-        "Building web-based systems",
-        "Making school processes easier and faster",
-        "Turning real needs into working software"
+        "UI/UX design",
+        "Front-end web development",
+        "Building systems that make school processes easier"
       ],
-      "goals": "I want to keep improving my programming skills and build useful systems that help students, schools, and communities."
+      "goals": "I am continuing to learn UI design and strengthen my front-end skills in HTML, CSS, and JavaScript. I want to keep building useful, easy-to-use systems that help students, schools, and communities."
     }
   },
   "socialLinks": [
@@ -35,7 +35,11 @@
   "skills": [
     {
       "category": "Frontend",
-      "items": ["HTML", "CSS", "JavaScript"]
+      "items": ["HTML", "CSS", "JavaScript", "Responsive Web Design"]
+    },
+    {
+      "category": "UI/UX Design",
+      "items": ["UI Design", "Layout Design", "Color and Typography", "Design Consistency"]
     },
     {
       "category": "Tools",
@@ -43,7 +47,7 @@
     },
     {
       "category": "Soft Skills",
-      "items": ["Teamwork", "System Planning", "Problem Solving"]
+      "items": ["Teamwork", "Documentation", "System Planning", "Problem Solving"]
     }
   ],
   "education": [
@@ -51,7 +55,7 @@
       "institution": "Caraga State University – Main Campus",
       "program": "Bachelor of Science in Information Technology",
       "years": "2023 – Present (4th Year)",
-      "description": "Currently in my fourth year, studying web development, object-oriented programming, and systems analysis, and applying them in team projects that solve real campus problems."
+      "description": "Fourth-year BSIT student applying what I have learned in class to real web-based systems for the university. Currently completing a capstone project for the CSU Technology Business Incubator in NAVIGATU, where I handle the UI design and front-end of the system."
     }
   ],
   "projects": [
