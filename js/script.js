@@ -79,7 +79,7 @@ function renderHero(info) {
   actions.append(cta, contactBtn);
   text.append(actions);
 
-  // Photo inside a Figma-style selection frame
+  // Profile photo in a clean frame (nothing covers the photo)
   const img = createEl("img", "hero-img");
   img.src = info.profileImage;
   img.alt = info.profileAlt;
@@ -87,19 +87,7 @@ function renderHero(info) {
   img.height = 320;
 
   const frame = createEl("div", "hero-frame");
-  frame.append(img, createEl("span", "frame-label", info.shortName));
-  ["tl", "tr", "bl", "br"].forEach(function (corner) {
-    const handle = createEl("span", "handle handle-" + corner);
-    handle.setAttribute("aria-hidden", "true");
-    frame.append(handle);
-  });
-
-  // Floating "cursor" labels use the first two interests from the JSON
-  info.about.interests.slice(0, 2).forEach(function (interest, index) {
-    const chip = createEl("span", "cursor-chip chip-" + (index + 1), interest);
-    chip.setAttribute("aria-hidden", "true");
-    frame.append(chip);
-  });
+  frame.append(img);
 
   const visual = createEl("div", "hero-visual");
   visual.append(frame);
