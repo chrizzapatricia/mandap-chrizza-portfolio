@@ -344,30 +344,36 @@ main {
   justify-content: center;
 }
 
+/* Circle photo with a navy gradient ring */
 .hero-frame {
   position: relative;
   isolation: isolate;
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  box-shadow: 0 20px 50px var(--highlight);
   animation: float 6s ease-in-out infinite;
 }
 
-/* Navy shape behind the photo, offset to the bottom-right */
+/* Thin outer circle around the photo */
 .hero-frame::before {
   content: "";
   position: absolute;
-  inset: 0;
-  transform: translate(18px, 18px);
-  border-radius: 28px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  inset: -18px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-2);
+  opacity: 0.35;
   z-index: -1;
 }
 
 .hero-img {
   width: 320px;
   height: 320px;
-  border-radius: 28px;
+  border-radius: 50%;
   border: 6px solid var(--surface);
   object-fit: cover;
-  box-shadow: var(--shadow-hover);
+  object-position: center top;
+  background: var(--surface);
 }
 
 /* ===== Buttons ===== */
