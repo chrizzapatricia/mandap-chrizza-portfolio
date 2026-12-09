@@ -58,49 +58,85 @@ function renderHero(info) {
 
   const hero = document.getElementById("home");
 
-  const img = createEl("img", "hero-img");
-  img.src = info.profileImage;
-  img.alt = info.profileAlt;
-  img.width = 260;
-  img.height = 260;
+  // Name: the last name gets a highlight
+  const nameParts = info.fullName.split(" ");
+  const lastName = nameParts.pop();
+  const h1 = createEl("h1", "", nameParts.join(" ") + " ");
+  h1.append(createEl("span", "name-last", lastName));
 
   const text = createEl("div", "hero-text");
   text.append(
-    createEl("h1", "", info.fullName),
     createEl("p", "hero-title", info.title),
+    h1,
     createEl("p", "hero-tagline", info.tagline)
   );
 
-  const cta = createEl("a", "btn", info.cta.text);
+  const actions = createEl("div", "hero-actions");
+  const cta = createEl("a", "btn btn-arrow", info.cta.text);
   cta.href = info.cta.link;
-  text.append(cta);
+  const contactBtn = createEl("a", "btn btn-outline", "Get in Touch");
+  contactBtn.href = "#contact";
+  actions.append(cta, contactBtn);
+  text.append(actions);
 
-  hero.append(img, text);
+  // Photo inside a Figma-style selection frame
+  const img = createEl("img", "hero-img");
+  img.src = info.profileImage;
+  img.alt = info.profileAlt;
+  img.width = 320;
+  img.height = 320;
+
+  const frame = createEl("div", "hero-frame");
+  frame.append(img, createEl("span", "frame-label", info.shortName));
+  ["tl", "tr", "bl", "br"].forEach(function (corner) {
+    const handle = createEl("span", "handle handle-" + corner);
+    handle.setAttribute("aria-hidden", "true");
+    frame.append(handle);
+  });
+
+  // Floating "cursor" labels use the first two interests from the JSON
+  info.about.interests.slice(0, 2).forEach(function (interest, index) {
+    const chip = createEl("span", "cursor-chip chip-" + (index + 1), interest);
+    chip.setAttribute("aria-hidden", "true");
+    frame.append(chip);
+  });
+
+  const visual = createEl("div", "hero-visual");
+  visual.append(frame);
+
+  hero.append(text, visual);
 }
 
 function renderAbout(about) {
   const box = document.getElementById("about-content");
 
-  const interestList = createEl("ul", "interest-list");
+  const main = createEl("div", "about-main");
+  main.append(
+    createEl("p", "", about.introduction),
+    createEl("p", "", about.background)
+  );
+
+  const interestList = createEl("ul", "tag-list");
   about.interests.forEach(function (interest) {
-    interestList.append(createEl("li", "", interest));
+    interestList.append(createEl("li", "tag", interest));
   });
 
-  box.append(
-    createEl("p", "", about.introduction),
-    createEl("p", "", about.background),
+  const side = createEl("div", "card about-side");
+  side.append(
     createEl("h3", "", "Interests"),
     interestList,
     createEl("h3", "", "Goals"),
     createEl("p", "", about.goals)
   );
+
+  box.append(main, side);
 }
 
 function renderSkills(skills) {
   const list = document.getElementById("skills-list");
 
   skills.forEach(function (group) {
-    const card = createEl("article", "card");
+    const card = createEl("article", "card skill-card");
     const items = createEl("ul", "tag-list");
 
     group.items.forEach(function (item) {
@@ -132,7 +168,10 @@ function renderProjects(projects) {
       techList.append(createEl("li", "tag", tech));
     });
 
-    const link = createEl("a", "btn btn-small", "View Project");
+    const media = createEl("div", "project-media");
+    media.append(img);
+
+    const link = createEl("a", "btn btn-small btn-arrow", "View Project");
     link.href = project.link;
     link.target = "_blank";
     link.rel = "noopener";
@@ -141,7 +180,7 @@ function renderProjects(projects) {
     const body = createEl("div", "project-body");
     body.append(createEl("h3", "", project.title), createEl("p", "", project.description), techList, link);
 
-    card.append(img, body);
+    card.append(media, body);
     list.append(card);
   });
 
@@ -152,11 +191,11 @@ function renderEducation(education) {
   const list = document.getElementById("education-list");
 
   education.forEach(function (record) {
-    const card = createEl("article", "card");
+    const card = createEl("article", "card edu-card");
     card.append(
+      createEl("p", "edu-years", record.years),
       createEl("h3", "", record.program),
       createEl("p", "edu-school", record.institution),
-      createEl("p", "edu-years", record.years),
       createEl("p", "", record.description)
     );
     list.append(card);
