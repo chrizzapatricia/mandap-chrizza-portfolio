@@ -25,6 +25,9 @@ A personal portfolio website that presents my profile, skills, education, projec
 - **Dark/light mode:** a theme switch that remembers your choice with localStorage
 - **Project filter:** filter buttons generated from the technologies in the JSON
 - **Back-to-top button:** appears after scrolling down and returns to the top
+- **Project search:** type a keyword to search project titles, descriptions, and technologies (works together with the filter)
+- **Active navigation:** the menu link of the section currently on screen is highlighted
+- Cards that lift on hover and sections that fade in while scrolling (turned off for users who prefer reduced motion)
 
 ## Folder Structure
 

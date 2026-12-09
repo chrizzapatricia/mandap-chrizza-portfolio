@@ -48,8 +48,13 @@
 
     <section id="projects" class="section" aria-labelledby="projects-heading" hidden>
       <h2 id="projects-heading">Projects</h2>
+      <div class="search-box">
+        <label for="project-search">Search projects</label>
+        <input type="search" id="project-search" placeholder="Type a project name or keyword...">
+      </div>
       <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by technology"></div>
       <div class="projects-grid" id="projects-list"></div>
+      <p class="no-results" id="no-results" hidden>No projects match your search.</p>
     </section>
 
     <section id="education" class="section" aria-labelledby="education-heading" hidden>
