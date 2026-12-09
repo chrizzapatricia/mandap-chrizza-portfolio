@@ -31,6 +31,10 @@ async function loadPortfolio() {
     document.querySelectorAll("main section").forEach(function (section) {
       section.hidden = false;
     });
+
+    // Features that need the rendered content
+    setupActiveNav();
+    setupScrollReveal();
   } catch (error) {
     status.textContent = "Sorry, the portfolio content could not be loaded. Please check your connection and refresh the page.";
     status.classList.add("status-error");
@@ -114,6 +118,7 @@ function renderProjects(projects) {
   projects.forEach(function (project) {
     const card = createEl("article", "card project-card");
     card.dataset.tech = project.technologies.join("|");
+    card.dataset.search = (project.title + " " + project.description + " " + project.technologies.join(" ")).toLowerCase();
 
     const img = createEl("img", "project-img");
     img.src = project.image;
@@ -185,7 +190,32 @@ function renderFooter(footer) {
     "© " + year + " " + footer.copyrightName + ". All rights reserved.";
 }
 
-// ---------- Feature 1: Project filter (buttons built from the JSON technologies) ----------
+// ---------- Feature 1: Project filter + Feature 5: Project search ----------
+// Both work together: a card shows only if it matches the chosen technology AND the search text.
+let currentTech = "All";
+let currentSearch = "";
+
+function applyProjectFilters() {
+  let visibleCount = 0;
+
+  document.querySelectorAll(".project-card").forEach(function (card) {
+    const techs = card.dataset.tech.split("|");
+    const matchesTech = currentTech === "All" || techs.includes(currentTech);
+    const matchesSearch = card.dataset.search.includes(currentSearch);
+    card.hidden = !(matchesTech && matchesSearch);
+    if (!card.hidden) visibleCount++;
+  });
+
+  document.getElementById("no-results").hidden = visibleCount > 0;
+}
+
+function setupSearch() {
+  document.getElementById("project-search").addEventListener("input", function (event) {
+    currentSearch = event.target.value.trim().toLowerCase();
+    applyProjectFilters();
+  });
+}
+
 function renderFilters(projects) {
   const bar = document.getElementById("project-filters");
   const allTech = projects.flatMap(function (p) { return p.technologies; });
@@ -196,7 +226,8 @@ function renderFilters(projects) {
     btn.type = "button";
     btn.setAttribute("aria-pressed", tech === "All" ? "true" : "false");
     btn.addEventListener("click", function () {
-      filterProjects(tech);
+      currentTech = tech;
+      applyProjectFilters();
       bar.querySelectorAll(".filter-btn").forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
@@ -205,11 +236,64 @@ function renderFilters(projects) {
   });
 }
 
-function filterProjects(tech) {
-  document.querySelectorAll(".project-card").forEach(function (card) {
-    const techs = card.dataset.tech.split("|");
-    card.hidden = !(tech === "All" || techs.includes(tech));
+// ---------- Feature 6: Active navigation (highlights the section you are viewing) ----------
+function setupActiveNav() {
+  const links = document.querySelectorAll(".nav-links a");
+  const sections = document.querySelectorAll("main section");
+
+  function updateActiveLink() {
+    let currentId = sections[0].id;
+
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= 120) {
+        currentId = section.id;
+      }
+    });
+
+    // At the very bottom of the page, highlight the last section
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      currentId = sections[sections.length - 1].id;
+    }
+
+    links.forEach(function (link) {
+      const isActive = link.getAttribute("href") === "#" + currentId;
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveLink);
+  updateActiveLink();
+}
+
+// ---------- Design: fade sections and cards in as they scroll into view ----------
+function setupScrollReveal() {
+  // Skip the animation if the user prefers less motion
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const items = document.querySelectorAll(".section, .card");
+  items.forEach(function (item) {
+    item.classList.add("reveal");
   });
+
+  // Show every item that has reached the screen (or was scrolled past)
+  function revealItems() {
+    items.forEach(function (item) {
+      if (item.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        item.classList.add("is-visible");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealItems);
+  window.addEventListener("resize", revealItems);
+  revealItems();
 }
 
 // ---------- Feature 2: Mobile menu ----------
@@ -231,6 +315,14 @@ function setupMobileMenu() {
   // Close the menu after choosing a link
   links.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { setMenu(false); });
+  });
+
+  // Close the menu with the Escape key and return focus to the menu button
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && links.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
+    }
   });
 }
 
@@ -271,4 +363,5 @@ function setupBackToTop() {
 setupMobileMenu();
 setupThemeToggle();
 setupBackToTop();
+setupSearch();
 loadPortfolio();
