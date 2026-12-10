@@ -1,9 +1,5 @@
-// JSON-Driven Personal Portfolio
-// Flow: fetch data/portfolio.json -> response.json() -> render into the DOM
+const DATA_URL = "data/portfolio.json";
 
-const DATA_URL = "data/portfolio.json"; // relative path (works on GitHub Pages)
-
-// Helper: create an element with an optional class and text
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -11,7 +7,6 @@ function createEl(tag, className, text) {
   return el;
 }
 
-// ---------- Load JSON ----------
 async function loadPortfolio() {
   const status = document.getElementById("status");
   status.textContent = "Loading portfolio...";
@@ -19,7 +14,6 @@ async function loadPortfolio() {
   try {
     const response = await fetch(DATA_URL);
 
-    // Check the response before parsing
     if (!response.ok) {
       throw new Error("Request failed with status " + response.status);
     }
@@ -32,7 +26,6 @@ async function loadPortfolio() {
       section.hidden = false;
     });
 
-    // Features that need the rendered content
     setupActiveNav();
     setupScrollReveal();
   } catch (error) {
@@ -41,7 +34,6 @@ async function loadPortfolio() {
   }
 }
 
-// ---------- Render ----------
 function renderPortfolio(data) {
   renderHero(data.personalInfo);
   renderAbout(data.personalInfo.about);
@@ -58,7 +50,6 @@ function renderHero(info) {
 
   const hero = document.getElementById("home");
 
-  // Name: the last name gets a highlight
   const nameParts = info.fullName.split(" ");
   const lastName = nameParts.pop();
   const h1 = createEl("h1", "", nameParts.join(" ") + " ");
@@ -79,7 +70,6 @@ function renderHero(info) {
   actions.append(cta, contactBtn);
   text.append(actions);
 
-  // Profile photo in a clean frame (nothing covers the photo)
   const img = createEl("img", "hero-img");
   img.src = info.profileImage;
   img.alt = info.profileAlt;
@@ -217,8 +207,6 @@ function renderFooter(footer) {
     "© " + year + " " + footer.copyrightName + ". All rights reserved.";
 }
 
-// ---------- Feature 1: Project filter + Feature 5: Project search ----------
-// Both work together: a card shows only if it matches the chosen technology AND the search text.
 let currentTech = "All";
 let currentSearch = "";
 
@@ -263,7 +251,6 @@ function renderFilters(projects) {
   });
 }
 
-// ---------- Feature 6: Active navigation (highlights the section you are viewing) ----------
 function setupActiveNav() {
   const links = document.querySelectorAll(".nav-links a");
   const sections = document.querySelectorAll("main section");
@@ -277,7 +264,6 @@ function setupActiveNav() {
       }
     });
 
-    // At the very bottom of the page, highlight the last section
     if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       currentId = sections[sections.length - 1].id;
     }
@@ -297,9 +283,7 @@ function setupActiveNav() {
   updateActiveLink();
 }
 
-// ---------- Design: fade sections and cards in as they scroll into view ----------
 function setupScrollReveal() {
-  // Skip the animation if the user prefers less motion
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -309,7 +293,6 @@ function setupScrollReveal() {
     item.classList.add("reveal");
   });
 
-  // Show every item that has reached the screen (or was scrolled past)
   function revealItems() {
     items.forEach(function (item) {
       if (item.getBoundingClientRect().top < window.innerHeight * 0.92) {
@@ -323,7 +306,6 @@ function setupScrollReveal() {
   revealItems();
 }
 
-// ---------- Feature 2: Mobile menu ----------
 function setupMobileMenu() {
   const toggle = document.getElementById("menu-toggle");
   const links = document.getElementById("nav-links");
@@ -339,12 +321,10 @@ function setupMobileMenu() {
     setMenu(!links.classList.contains("open"));
   });
 
-  // Close the menu after choosing a link
   links.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { setMenu(false); });
   });
 
-  // Close the menu with the Escape key and return focus to the menu button
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && links.classList.contains("open")) {
       setMenu(false);
@@ -353,7 +333,6 @@ function setupMobileMenu() {
   });
 }
 
-// ---------- Feature 3: Dark / light mode (saved in localStorage) ----------
 function setupThemeToggle() {
   const toggle = document.getElementById("theme-toggle");
 
@@ -373,7 +352,6 @@ function setupThemeToggle() {
   });
 }
 
-// ---------- Feature 4: Back-to-top button ----------
 function setupBackToTop() {
   const btn = document.getElementById("back-to-top");
 
@@ -386,7 +364,6 @@ function setupBackToTop() {
   });
 }
 
-// ---------- Start ----------
 setupMobileMenu();
 setupThemeToggle();
 setupBackToTop();
