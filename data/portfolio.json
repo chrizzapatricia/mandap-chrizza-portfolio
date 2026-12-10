@@ -13,7 +13,7 @@
     "email": "patriciamandap@gmail.com",
     "about": {
       "introduction": "I am Chrizza Patricia E. Mandap, a fourth-year Bachelor of Science in Information Technology student at Caraga State University. I focus on front-end web development and UI design, building web-based systems that make everyday school processes easier and faster.",
-      "background": "In my team projects, I usually handle the front-end, UI design in Figma, and documentation. For our capstone project, CSU-TBI Track, a document and activity monitoring system for the CSU Technology Business Incubator in NAVIGATU, I designed and built the user interface. I have also built a QR code-based parking management system and a student management system. These projects taught me how to work with a team, plan a system, and turn real needs into working software.",
+      "background": "In my team projects, I usually handle the front-end, UI design in Figma, and documentation. For our capstone research, CSU-TBI Track, a document and activity monitoring system for the CSU Technology Business Incubator in NAVIGATU, I designed and built the user interface together with my co-researcher. I have also worked with my teammates on a QR code-based parking management system and a student management system. These projects taught me how to work with a team, plan a system, and turn real needs into working software.",
       "interests": [
         "UI/UX design",
         "Front-end web development",
@@ -55,13 +55,13 @@
       "institution": "Caraga State University – Main Campus",
       "program": "Bachelor of Science in Information Technology",
       "years": "2023 – Present (4th Year)",
-      "description": "Fourth-year BSIT student applying what I have learned in class to real web-based systems for the university. Currently completing a capstone project for the CSU Technology Business Incubator in NAVIGATU, where I handle the UI design and front-end of the system."
+      "description": "Fourth-year BSIT student applying what I have learned in class to real web-based systems for the university. Currently completing our capstone research for the CSU Technology Business Incubator in NAVIGATU, where I handle the UI design and front-end of the system."
     }
   ],
   "projects": [
     {
       "title": "Student Management System",
-      "description": "A CSC 104 Object-Oriented Programming final project for adding students, assigning grades, and generating student list, grade summary, and class performance reports. Records are saved to a JSON file and the code applies classes, inheritance, encapsulation, and polymorphism.",
+      "description": "A CSC 104 Object-Oriented Programming final project for adding students, assigning grades, and generating student list, grade summary, and class performance reports. Records are saved to a JSON file and the code applies classes, inheritance, encapsulation, and polymorphism. Developed as a group project with a team of four.",
       "image": "images/project1.jpg",
       "imageAlt": "Student Management System main screen with the Add New Student and Assign Grade forms",
       "technologies": ["HTML", "CSS", "JavaScript", "Node.js", "JSON"],
@@ -69,7 +69,7 @@
     },
     {
       "title": "QR Code-Based Parking Management System",
-      "description": "A parking management dashboard for Caraga State University that shows available and occupied slots per zone, registered vehicles, and parking logs. Vehicle entry and exit are logged by scanning or entering a vehicle QR code, and records can be exported to CSV.",
+      "description": "A parking management dashboard for Caraga State University that shows available and occupied slots per zone, registered vehicles, and parking logs. Vehicle entry and exit are logged by scanning or entering a vehicle QR code, and records can be exported to CSV. Developed as a group project with a team of two.",
       "image": "images/project2.jpg",
       "imageAlt": "CSU Park dashboard showing available, occupied, and total parking slots and zone overview",
       "technologies": ["HTML", "CSS", "JavaScript", "JSON Server"],
@@ -77,7 +77,7 @@
     },
     {
       "title": "CSU-TBI Track: Document and Activity Monitoring System",
-      "description": "A web-based system for the CSU Technology Business Incubator that tracks activities, documents, certificates, and approvals in one place. It includes a RAG-based AI assistant that answers questions from the incubator's own files and shows the sources it used. Built as a group capstone project; the source code is kept private while the system is still in development.",
+      "description": "A web-based system for the CSU Technology Business Incubator that tracks activities, documents, certificates, and approvals in one place. It includes a RAG-based AI assistant that answers questions from the incubator's own files and shows the sources it used. This is our capstone research, developed with my co-researcher, and a real system planned for deployment at the CSU-TBI once completed. I handled the UI design and front-end. The source code is kept private while the system is still in development.",
       "image": "images/project3.jpg",
       "imageAlt": "CSU-TBI Track sign-in page with the tagline Track activities, Monitor documents, All in one place",
       "technologies": ["Python", "Django", "HTMX", "Alpine.js", "Tailwind CSS", "PostgreSQL", "pgvector", "Google Gemini API"],
