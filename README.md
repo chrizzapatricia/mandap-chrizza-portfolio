@@ -45,3 +45,9 @@ Mandap_Chrizza_AIBJ1/
 
 - **Repository:** https://github.com/chrizzapatricia/mandap-chrizza-portfolio
 - **Live Site:** https://chrizzapatricia.github.io/mandap-chrizza-portfolio/
+
+## Acknowledgements
+The projects featured in this portfolio were team efforts:
+- **Student Management System:** developed with my groupmates (team of four).
+- **QR Code-Based Parking Management System:** developed with my partner (team of two).
+- **CSU-TBI Track:** capstone research developed with my co-researcher for the CSU Technology Business Incubator.
